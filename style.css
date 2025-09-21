@@ -1,0 +1,74 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9f9f9;
+  margin-top: 70px; /* navbar gap */
+}
+
+.slider-img {
+  height: 90vh;
+  object-fit: cover;
+}
+
+.carousel-caption {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 25px;
+  border-radius: 15px;
+}
+
+/* Hover effect for features + cards */
+.hover-up {
+  transition: transform 0.3s ease;
+}
+.hover-up:hover {
+  transform: translateY(-10px);
+}
+
+
+/* About Page Hero */
+.about-hero {
+  background: url("/images/about-banner.jpg") center/cover no-repeat;
+  height: 60vh;
+  position: relative;
+}
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.about-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+
+/* Shop Page Hero */
+.shop-hero {
+  background: url("/images/shop-banner.jpg") center/cover no-repeat;
+  height: 50vh;
+  position: relative;
+}
+.shop-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+.shop-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shop page la irukura product image kaga puthu style */
+.product-img {
+    height: 200px; /* Ella image kum orey height */
+    object-fit: cover; /* Image ah cut pannama, card kulla fit pannum */
+}
+
+
+/* Cart page table */
+table img {
+  border: 2px solid #ddd;
+  padding: 3px;
+}
+

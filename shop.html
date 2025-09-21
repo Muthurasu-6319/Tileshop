@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiles Shop | Our Collection</title>
+    <link rel="icon" type="image/x-icon" href="/img/MERN Dev..png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Home page la irundhu edutha adhe styles */
+        .animated-gradient {
+            background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .nav-link-underline {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #f59e0b; /* Amber color */
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link-underline:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .nav-link-underline:hover {
+            color: #f59e0b;
+        }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 1s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="animated-gradient font-sans">
+
+    <!-- Header/Navbar (Home page la irundhu eduthadhu) -->
+    <header class="bg-slate-800/80 text-white shadow-lg fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/home.html" class="flex items-center space-x-2 text-2xl font-bold uppercase">
+                <img src="/img/MERN Dev..png" alt="Logo" class="w-10 h-10">
+                <span>Tiles Shop</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/home.html" class="nav-link-underline">Home</a>
+                <a href="/about.html" class="nav-link-underline">About</a>
+                <a href="/shop.html" class="nav-link-underline text-amber-400 font-semibold">Shop</a>
+                <a href="/contact.html" class="nav-link-underline">Contact</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div id="userProfile">
+                     <!-- User profile/login button inga JS muliyama varum -->
+                </div>
+                <a href="/cart.html" class="relative">
+                    <i class="fas fa-shopping-cart text-2xl hover:text-amber-400 transition-colors"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-3 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-700">
+            <a href="/home.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Home</a>
+            <a href="/about.html" class="block py-2 px-4 text-sm hover:bg-slate-600">About</a>
+            <a href="/shop.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Shop</a>
+            <a href="/contact.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Contact</a>
+            <div class="p-4" id="mobileUserProfile"></div>
+        </div>
+    </header>
+
+    <main class="pt-24">
+        <!-- Hero Section -->
+        <section class="relative h-[50vh] flex items-center justify-center text-white overflow-hidden bg-slate-700">
+            <img src="https://placehold.co/1920x1080/a0aec0/4a5568?text=Stylish+Tiles" alt="Collection of modern tiles" class="absolute inset-0 w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-black/50 z-10"></div>
+            
+            <div class="container mx-auto px-6 text-center z-20 animate-fade-in-up">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+                    Our Collection
+                </h1>
+                <p class="text-lg md:text-xl" style="text-shadow: 1px 1px 4px rgba(0,0,0,0.7);">
+                    Find the perfect tiles to elevate your space
+                </p>
+            </div>
+        </section>
+
+        <!-- Filters Section -->
+        <section class="py-6 bg-white/80 backdrop-blur-sm shadow-md sticky top-20 z-40">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                    <div class="relative">
+                        <input type="text" id="searchBox" placeholder="Search tiles..." class="w-full pl-10 pr-4 py-2 rounded-full border-2 border-slate-300 focus:ring-amber-500 focus:border-amber-500 transition">
+                        <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    </div>
+                    <select id="priceFilter" class="w-full p-2 rounded-full border-2 border-slate-300 focus:ring-amber-500 focus:border-amber-500 transition">
+                        <option value="all">All Prices</option>
+                        <option value="low">Below ₹200</option>
+                        <option value="mid">₹200 - ₹300</option>
+                        <option value="high">Above ₹300</option>
+                    </select>
+                    <select id="categoryFilter" class="w-full p-2 rounded-full border-2 border-slate-300 focus:ring-amber-500 focus:border-amber-500 transition">
+                        <option value="all">All Categories</option>
+                        <option value="ceramic">Ceramic</option>
+                        <option value="porcelain">Porcelain</option>
+                        <option value="marble">Marble</option>
+                        <option value="wood">Wood</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products inga JS muliyama varum -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-6">
+        <p>&copy; 2025 Tiles Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // User profile and cart count logic
+        function setupHeader() {
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userProfileElement = document.getElementById('userProfile');
+            const mobileUserProfileElement = document.getElementById('mobileUserProfile');
+            
+            if (user) {
+                const welcomeHTML = `<a href="/profile.html" class="font-semibold text-amber-400 hover:text-amber-300 transition-colors">Welcome, ${user.name}</a>`;
+                if(userProfileElement) userProfileElement.innerHTML = welcomeHTML;
+                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = welcomeHTML;
+            } else {
+                const loginHTML = `<a href="/login.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Login</a>`;
+                if(userProfileElement) userProfileElement.innerHTML = loginHTML;
+                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = loginHTML;
+            }
+
+            updateCartCount();
+        }
+
+        function updateCartCount() {
+            const cartCountElement = document.getElementById('cartCount');
+            if (!cartCountElement) return;
+
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+
+            if (totalItems > 0) {
+                cartCountElement.textContent = totalItems;
+                cartCountElement.style.display = 'flex';
+            } else {
+                cartCountElement.style.display = 'none';
+            }
+        }
+
+        // Shop Logic
+        async function setupShop() {
+            const productGrid = document.getElementById('productGrid');
+            const searchBox = document.getElementById('searchBox');
+            const priceFilter = document.getElementById('priceFilter');
+            const categoryFilter = document.getElementById('categoryFilter');
+            let allProducts = [];
+
+            async function fetchAllProducts() {
+                try {
+                    // Simulating loading
+                    productGrid.innerHTML = Array(8).fill(0).map(() => `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+                            <div class="w-full h-56 bg-slate-200"></div>
+                            <div class="p-6">
+                                <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
+                                <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
+                                <div class="h-8 bg-slate-200 rounded w-1/2"></div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    const response = await fetch('http://localhost:3000/api/products');
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    
+                    allProducts = await response.json();
+                    renderProducts(allProducts);
+                } catch (error) {
+                    console.error('Failed to fetch products:', error);
+                    productGrid.innerHTML = `<p class="col-span-full text-center text-red-500 font-semibold">Could not load products. Please try again later.</p>`;
+                }
+            }
+
+            function renderProducts(products) {
+                if (products.length === 0) {
+                    productGrid.innerHTML = `<p class="col-span-full text-center text-slate-500">No products match your criteria.</p>`;
+                    return;
+                }
+                productGrid.innerHTML = products.map(product => `
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="overflow-hidden">
+                            <img src="${product.image || 'https://placehold.co/400x300/e2e8f0/4a5568?text=No+Image'}" alt="${product.name}" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="p-6 flex flex-col">
+                            <h3 class="text-xl font-bold mb-2 text-slate-800 truncate">${product.name}</h3>
+                            <p class="text-slate-600 text-sm mb-4 min-h-[40px]">${product.description || 'No description available.'}</p>
+                            <div class="mt-auto flex justify-between items-center">
+                                <p class="text-2xl font-extrabold text-blue-600">₹${product.price}</p>
+                                <button onclick='addToCart(${JSON.stringify(product)})' class="bg-slate-800 text-white font-bold py-2 px-4 rounded-full hover:bg-amber-500 active:scale-95 transition-all duration-300">
+                                    <i class="fas fa-cart-plus mr-2"></i>Add
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function filterProducts() {
+                let filteredProducts = [...allProducts];
+                const searchTerm = searchBox.value.toLowerCase();
+                const category = categoryFilter.value;
+                const price = priceFilter.value;
+
+                if (searchTerm) {
+                    filteredProducts = filteredProducts.filter(p => p.name.toLowerCase().includes(searchTerm));
+                }
+                if (category !== 'all') {
+                    filteredProducts = filteredProducts.filter(p => p.category === category);
+                }
+                if (price !== 'all') {
+                    filteredProducts = filteredProducts.filter(p => {
+                        if (price === 'low') return p.price < 200;
+                        if (price === 'mid') return p.price >= 200 && p.price <= 300;
+                        if (price === 'high') return p.price > 300;
+                        return true;
+                    });
+                }
+                renderProducts(filteredProducts);
+            }
+
+            searchBox.addEventListener('input', filterProducts);
+            priceFilter.addEventListener('change', filterProducts);
+            categoryFilter.addEventListener('change', filterProducts);
+
+            await fetchAllProducts();
+        }
+
+        function addToCart(product) {
+            if (!product) return;
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert(`${product.name} has been added to your cart!`);
+            updateCartCount();
+        }
+        
+        // Ellam functions ah yum call panrom
+        document.addEventListener('DOMContentLoaded', () => {
+            setupHeader();
+            setupShop();
+        });
+    </script>
+</body>
+</html>
+

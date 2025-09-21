@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiles Shop | Order Summary</title>
+    <link rel="icon" type="image/x-icon" href="/img/MERN Dev..png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .animated-gradient {
+            background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes checkmark {
+            0% {
+                stroke-dashoffset: 50;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 2;
+            stroke-miterlimit: 10;
+            stroke: #4caf50;
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        @keyframes stroke {
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+</head>
+<body class="animated-gradient font-sans">
+
+    <!-- Simple Header for confirmation page -->
+    <header class="bg-slate-800 text-white shadow-lg">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/home.html" class="flex items-center space-x-2 text-2xl font-bold uppercase">
+                <img src="/img/MERN Dev..png" alt="Logo" class="w-10 h-10">
+                <span>Tiles Shop</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="min-h-[calc(100vh-140px)] flex items-center justify-center py-12 px-4">
+        <div class="w-full max-w-3xl">
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl text-center">
+                
+                <!-- Success Animation -->
+                <div class="mb-6">
+                    <svg class="w-24 h-24 mx-auto" viewBox="0 0 52 52">
+                        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-600 mb-3">Thank You for Your Order!</h1>
+                <p class="text-slate-500 mb-8">Your order has been placed successfully and is being processed.</p>
+
+                <div class="bg-slate-50 border border-slate-200 p-6 rounded-lg text-left mx-auto">
+                  <h2 class="text-xl font-bold text-slate-800 mb-4">Order Summary</h2>
+                  <div class="space-y-3 text-sm">
+                      <p><strong>Order ID:</strong> <span id="orderId" class="text-slate-600">Loading...</span></p>
+                      <p><strong>Name:</strong> <span id="custName" class="text-slate-600"></span></p>
+                      <p><strong>Email:</strong> <span id="custEmail" class="text-slate-600"></span></p>
+                      <p><strong>Payment Method:</strong> <span id="paymentMethod" class="text-slate-600 uppercase"></span></p>
+                      
+                      <div class="pt-4 mt-4 border-t">
+                        <h3 class="font-bold mb-2">Items Ordered</h3>
+                        <ul id="orderProducts" class="space-y-2"></ul>
+                      </div>
+
+                      <div class="pt-4 mt-4 border-t flex justify-between items-center">
+                          <h3 class="text-lg font-bold">Total Amount:</h3>
+                          <p class="text-lg font-bold text-slate-800">₹<span id="orderTotal"></span></p>
+                      </div>
+                  </div>
+                </div>
+
+                <a href="/shop.html" class="mt-8 inline-block bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-8 rounded-full text-lg uppercase transition-transform transform hover:scale-105">
+                    Continue Shopping
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-slate-400 text-center py-6">
+        <p>&copy; 2025 Tiles Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrder = JSON.parse(sessionStorage.getItem('lastOrder'));
+          
+            if (!lastOrder) {
+                const container = document.querySelector('main > div');
+                container.innerHTML = `
+                    <div class="bg-white p-12 rounded-2xl shadow-2xl text-center">
+                        <h1 class="text-3xl font-extrabold text-slate-800 mb-4">No Order Details Found</h1>
+                        <p class="text-slate-500 mb-6">We can't find any recent order information.</p>
+                        <a href="/shop.html" class="mt-8 inline-block bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-8 rounded-full text-lg uppercase transition-transform transform hover:scale-105">
+                            Go to Shop
+                        </a>
+                    </div>`;
+                return;
+            }
+          
+            document.getElementById('orderId').textContent = `TS-${lastOrder.orderId || Date.now()}`;
+            document.getElementById('custName').textContent = lastOrder.customerInfo.name;
+            document.getElementById('custEmail').textContent = lastOrder.customerInfo.email;
+            document.getElementById('paymentMethod').textContent = lastOrder.paymentMethod;
+            
+            const productsList = document.getElementById('orderProducts');
+            productsList.innerHTML = lastOrder.items.map(item => `
+                <li class="flex justify-between text-slate-600">
+                    <span>${item.name} (x${item.quantity})</span>
+                    <span>₹${(item.price * item.quantity).toFixed(2)}</span>
+                </li>
+            `).join('');
+          
+            document.getElementById('orderTotal').textContent = lastOrder.total.toFixed(2);
+          
+            sessionStorage.removeItem('lastOrder');
+        });
+    </script>
+</body>
+</html>

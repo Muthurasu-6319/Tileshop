@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tiles Shop | Home</title>
+    <link rel="icon" type="image/x-icon" href="/img/MERN Dev..png">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <style>
+        /* Custom animation for background */
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animated-gradient {
+            background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+        /* Underline effect for nav links */
+        .nav-link-underline {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link-underline::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background-color: #f59e0b; /* Amber color */
+            transition: all 0.3s ease-in-out;
+        }
+        .nav-link-underline:hover::after {
+            width: 100%;
+            left: 0;
+        }
+        .nav-link-underline:hover {
+            color: #f59e0b;
+        }
+
+        /* PUTHU ANIMATIONS */
+        @keyframes ken-burns {
+            0% { transform: scale(1) translate(0, 0); }
+            100% { transform: scale(1.1) translate(-2%, 2%); }
+        }
+        .animate-ken-burns {
+            animation: ken-burns 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in-up {
+            animation: fade-in-up 1s ease-out forwards;
+        }
+        
+        @keyframes pulse-animation {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .button-pulse {
+            animation: pulse-animation 2s infinite;
+        }
+    </style>
+</head>
+<body class="animated-gradient font-sans">
+    
+    <!-- Header/Navbar -->
+    <header class="bg-slate-800/80 text-white shadow-lg fixed top-0 left-0 right-0 z-50 backdrop-blur-sm">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/home.html" class="flex items-center space-x-2 text-2xl font-bold uppercase">
+                <img src="/img/MERN Dev..png" alt="Logo" class="w-10 h-10">
+                <span>Tiles Shop</span>
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="/home.html" class="nav-link-underline text-amber-400 font-semibold">Home</a>
+                <a href="/about.html" class="nav-link-underline">About</a>
+                <a href="/shop.html" class="nav-link-underline">Shop</a>
+                <a href="/contact.html" class="nav-link-underline">Contact</a>
+            </div>
+            <div class="hidden md:flex items-center space-x-4">
+                <div id="userProfile">
+                     <!-- User profile/login button inga JS muliyama varum -->
+                </div>
+                <a href="/cart.html" class="relative">
+                    <i class="fas fa-shopping-cart text-2xl hover:text-amber-400 transition-colors"></i>
+                    <span id="cartCount" class="absolute -top-2 -right-3 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+            </div>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-700">
+            <a href="/home.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Home</a>
+            <a href="/about.html" class="block py-2 px-4 text-sm hover:bg-slate-600">About</a>
+            <a href="/shop.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Shop</a>
+            <a href="/contact.html" class="block py-2 px-4 text-sm hover:bg-slate-600">Contact</a>
+            <div class="p-4" id="mobileUserProfile"></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="relative h-screen flex items-center justify-center text-white overflow-hidden">
+            <!-- Background Image with Ken Burns Effect -->
+            <img src="/img/slider.png" alt="Stylish Tiled Interior" class="absolute inset-0 w-full h-full object-cover animate-ken-burns">
+            <div class="absolute inset-0 bg-black/60 z-10"></div>
+            
+            <div class="container mx-auto px-6 text-center z-20">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 animate-fade-in-up" style="animation-delay: 0.2s; text-shadow: 2px 2px 8px rgba(0,0,0,0.7);">
+                    Premium Tiles for Your Dream Home
+                </h1>
+                <p class="text-lg md:text-xl mb-8 animate-fade-in-up" style="animation-delay: 0.4s; text-shadow: 1px 1px 4px rgba(0,0,0,0.7);">
+                    Modern designs | Durable quality | Affordable price
+                </p>
+                <a href="/shop.html" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-8 rounded-full text-lg uppercase transition-transform transform hover:scale-105 button-pulse animate-fade-in-up" style="animation-delay: 0.6s;">
+                    Shop Now
+                </a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-20">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-12 text-slate-800">Why Choose Us?</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-gem text-4xl text-amber-500 mb-4"></i>
+                        <h4 class="font-bold text-xl mb-2">Top Quality</h4>
+                        <p class="text-slate-600">We provide premium tiles built to last for generations.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-palette text-4xl text-amber-500 mb-4"></i>
+                        <h4 class="font-bold text-xl mb-2">Modern Designs</h4>
+                        <p class="text-slate-600">Choose from a wide range of elegant and trendy patterns.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-headset text-4xl text-amber-500 mb-4"></i>
+                        <h4 class="font-bold text-xl mb-2">Customer Support</h4>
+                        <p class="text-slate-600">Dedicated team to help you pick the right tiles for your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="py-20 bg-slate-100">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-12 text-slate-800">Featured Tiles</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+                    <!-- Example Product Card -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="/img/1.jpeg" class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300" alt="Tile 1" />
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg mb-2">Marble Finish</h5>
+                            <p class="text-slate-700 font-semibold mb-4">₹200 / sq.ft</p>
+                            <a href="/shop.html" class="bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-full hover:bg-amber-500 transition-colors">View</a>
+                        </div>
+                    </div>
+                     <!-- Inga vera 3 products um varum -->
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="/img/2.jpeg" class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300" alt="Tile 2" />
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg mb-2">Classic Ceramic</h5>
+                            <p class="text-slate-700 font-semibold mb-4">₹150 / sq.ft</p>
+                            <a href="/shop.html" class="bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-full hover:bg-amber-500 transition-colors">View</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="/img/3.jpeg" class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300" alt="Tile 3" />
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg mb-2">Textured Style</h5>
+                            <p class="text-slate-700 font-semibold mb-4">₹180 / sq.ft</p>
+                            <a href="/shop.html" class="bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-full hover:bg-amber-500 transition-colors">View</a>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg overflow-hidden group transform hover:-translate-y-2 transition-transform duration-300">
+                        <img src="/img/4.jpeg" class="w-full h-56 object-cover transform group-hover:scale-105 transition-transform duration-300" alt="Tile 4" />
+                        <div class="p-6">
+                            <h5 class="font-bold text-lg mb-2">Wood Finish</h5>
+                            <p class="text-slate-700 font-semibold mb-4">₹220 / sq.ft</p>
+                            <a href="/shop.html" class="bg-slate-800 text-white text-sm font-bold py-2 px-4 rounded-full hover:bg-amber-500 transition-colors">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-slate-800 text-slate-400 text-center py-6">
+            <p>&copy; 2025 Tiles Shop. All Rights Reserved.</p>
+        </footer>
+    </main>
+    
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Ippo namma palaya JS files oda logic ah inga kondu varalam
+        // User profile and cart count logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // User Profile Logic
+            const user = JSON.parse(localStorage.getItem('user'));
+            const userProfileElement = document.getElementById('userProfile');
+            const mobileUserProfileElement = document.getElementById('mobileUserProfile');
+            
+            if (user) {
+                const welcomeHTML = `<a href="/profile.html" class="font-semibold text-amber-400 hover:text-amber-300 transition-colors">Welcome, ${user.name}</a>`;
+                if(userProfileElement) userProfileElement.innerHTML = welcomeHTML;
+                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = welcomeHTML;
+            } else {
+                const loginHTML = `<a href="/login.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Login</a>`;
+                if(userProfileElement) userProfileElement.innerHTML = loginHTML;
+                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = loginHTML;
+            }
+
+            // Cart Count Logic
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                if (totalItems > 0) {
+                    cartCountElement.textContent = totalItems;
+                    cartCountElement.style.display = 'flex';
+                } else {
+                    cartCountElement.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
