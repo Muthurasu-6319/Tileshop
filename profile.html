@@ -9,9 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
+        body { font-family: 'Poppins', sans-serif; }
         .animated-gradient {
             background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
             background-size: 400% 400%;
@@ -22,36 +20,24 @@
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-        .nav-link-underline {
-            position: relative;
-            transition: color 0.3s;
-        }
+        .nav-link-underline { position: relative; transition: color 0.3s; }
         .nav-link-underline::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            background-color: #f59e0b; /* Amber color */
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 50%; background-color: #f59e0b;
             transition: all 0.3s ease-in-out;
         }
-        .nav-link-underline:hover::after {
-            width: 100%;
-            left: 0;
-        }
-        .nav-link-underline:hover {
-            color: #f59e0b;
-        }
+        .nav-link-underline:hover::after { width: 100%; left: 0; }
+        .nav-link-underline:hover { color: #f59e0b; }
+        
         /* Profile specific styles */
-        .profile-nav-link {
-            transition: all 0.3s;
-        }
+        .profile-nav-link { transition: all 0.3s; }
         .profile-nav-link.active, .profile-nav-link:hover {
             background-color: #f59e0b;
             color: #1e293b;
             transform: translateX(5px);
         }
+        .profile-content { display: none; }
+        .profile-content.active { display: block; }
     </style>
 </head>
 <body class="animated-gradient font-sans">
@@ -70,7 +56,9 @@
                 <a href="/contact.html" class="nav-link-underline">Contact</a>
             </div>
             <div class="hidden md:flex items-center space-x-4">
-                <div id="userProfile"></div>
+                <!-- **MODIFIED**: User Profile Dropdown will be injected here -->
+                <div id="userProfile" class="relative"></div>
+                
                 <a href="/cart.html" class="relative">
                     <i class="fas fa-shopping-cart text-2xl hover:text-amber-400 transition-colors"></i>
                     <span id="cartCount" class="absolute -top-2 -right-3 bg-red-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center" style="display: none;">0</span>
@@ -83,7 +71,7 @@
             <a href="/about.html" class="block py-2 px-4 text-sm hover:bg-slate-600 text-white">About</a>
             <a href="/shop.html" class="block py-2 px-4 text-sm hover:bg-slate-600 text-white">Shop</a>
             <a href="/contact.html" class="block py-2 px-4 text-sm hover:bg-slate-600 text-white">Contact</a>
-            <div class="p-4" id="mobileUserProfile"></div>
+            <div id="mobileUserProfile"></div>
         </div>
     </header>
 
@@ -94,27 +82,66 @@
                 <!-- Left Sidebar -->
                 <aside class="lg:col-span-1">
                     <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-                        <div id="avatar" class="w-24 h-24 rounded-full bg-amber-500 text-white text-4xl font-bold flex items-center justify-center mx-auto mb-4"></div>
-                        <div id="profileDetails">
-                            <!-- User name and email inga JS muliyama varum -->
-                        </div>
-                         <button id="signOutBtn" class="mt-6 w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Sign Out</button>
+                        <img id="avatarImage" src="" alt="Profile" class="w-24 h-24 rounded-full object-cover mx-auto mb-4">
+                        <!-- **MODIFIED**: Only name is shown, no email -->
+                        <h2 id="profileName" class="text-xl font-bold text-slate-800"></h2>
+                        <button id="signOutBtn" class="mt-6 w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Sign Out</button>
                     </div>
                     <div class="bg-white p-4 rounded-lg shadow-lg mt-6">
-                        <nav class="space-y-2">
-                            <a href="#" class="profile-nav-link active flex items-center p-3 rounded-md font-semibold"><i class="fas fa-box-open w-6 mr-3"></i> My Orders</a>
-                            <a href="#" class="profile-nav-link flex items-center p-3 rounded-md font-semibold text-slate-500"><i class="fas fa-user-circle w-6 mr-3"></i> My Profile</a>
-                            <a href="#" class="profile-nav-link flex items-center p-3 rounded-md font-semibold text-slate-500"><i class="fas fa-shield-alt w-6 mr-3"></i> Security</a>
+                        <nav id="profileNav" class="space-y-2">
+                            <a href="#orders" data-target="ordersContent" class="profile-nav-link active flex items-center p-3 rounded-md font-semibold"><i class="fas fa-box-open w-6 mr-3"></i> My Orders</a>
+                            <a href="#profile" data-target="profileContent" class="profile-nav-link flex items-center p-3 rounded-md font-semibold text-slate-500"><i class="fas fa-user-circle w-6 mr-3"></i> My Profile</a>
+                            <!-- **MODIFIED**: "Security" changed to "Customer Support" -->
+                            <a href="#support" data-target="supportContent" class="profile-nav-link flex items-center p-3 rounded-md font-semibold text-slate-500"><i class="fas fa-headset w-6 mr-3"></i> Customer Support</a>
                         </nav>
                     </div>
                 </aside>
 
                 <!-- Right Content -->
                 <div class="lg:col-span-3">
-                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <!-- My Orders Content -->
+                    <div id="ordersContent" class="profile-content active bg-white p-6 rounded-lg shadow-lg">
                         <h1 class="text-3xl font-extrabold text-slate-800 mb-6">My Orders</h1>
-                        <div id="userOrdersContainer" class="space-y-6">
-                            <!-- Orders inga JS muliyama varum -->
+                        <div id="userOrdersContainer" class="space-y-6"></div>
+                    </div>
+                    
+                    <!-- My Profile Content -->
+                    <div id="profileContent" class="profile-content bg-white p-6 rounded-lg shadow-lg">
+                         <h1 class="text-3xl font-extrabold text-slate-800 mb-6">My Profile</h1>
+                         <div id="profile-alert-container"></div>
+                         <form id="profileForm" class="space-y-4">
+                             <div>
+                                 <label class="font-semibold text-sm text-slate-600">Full Name</label>
+                                 <input type="text" id="p_name" class="w-full p-3 border border-slate-300 rounded-lg mt-1" required />
+                             </div>
+                             <div>
+                                 <label class="font-semibold text-sm text-slate-600">Email Address</label>
+                                 <input type="email" id="p_email" class="w-full p-3 border border-slate-300 rounded-lg mt-1" required />
+                             </div>
+                             <div>
+                                 <label class="font-semibold text-sm text-slate-600">Mobile Number</label>
+                                 <input type="tel" id="p_phone" class="w-full p-3 border border-slate-300 rounded-lg mt-1" />
+                             </div>
+                             <div>
+                                 <label class="font-semibold text-sm text-slate-600">Date of Birth</label>
+                                 <input type="date" id="p_dob" class="w-full p-3 border border-slate-300 rounded-lg mt-1" />
+                             </div>
+                             <div>
+                                 <label class="font-semibold text-sm text-slate-600">New Password (optional)</label>
+                                 <input type="password" id="p_password" class="w-full p-3 border border-slate-300 rounded-lg mt-1" placeholder="Leave blank to keep current password" />
+                             </div>
+                             <button type="submit" class="w-full mt-6 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold py-3 px-4 rounded-full">Save Changes</button>
+                         </form>
+                    </div>
+
+                    <!-- **NEW**: Customer Support Content -->
+                    <div id="supportContent" class="profile-content bg-white p-6 rounded-lg shadow-lg">
+                        <h1 class="text-3xl font-extrabold text-slate-800 mb-6">Customer Support</h1>
+                        <p class="text-slate-600 mb-4">Welcome to Tiles Shop! We're here to help you find the perfect tiles for your home. You can browse our collection, add items to your cart, and place an order with ease.</p>
+                        <p class="text-slate-600 mb-6">If you encounter any issues, have questions about our products, or need assistance with an order, please do not hesitate to contact us. Our support team is available to help you.</p>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <a href="tel:+919876543210" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-4 rounded-full text-center"><i class="fas fa-phone mr-2"></i> Call Us</a>
+                            <a href="https://wa.me/919876543210" target="_blank" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-full text-center"><i class="fab fa-whatsapp mr-2"></i> Message on WhatsApp</a>
                         </div>
                     </div>
                 </div>
@@ -128,209 +155,19 @@
         <div id="modalContent" class="bg-white rounded-lg shadow-2xl w-full max-w-lg transform transition-all scale-95 opacity-0">
             <div class="flex justify-between items-center p-4 border-b">
                 <h3 id="orderDetailsModalTitle" class="text-xl font-bold">Order Details</h3>
-                <button id="closeModalBtn" class="text-slate-500 hover:text-slate-800">&times;</button>
+                <button id="closeModalBtn" class="text-slate-500 hover:text-slate-800 text-2xl">&times;</button>
             </div>
             <div id="orderDetailsModalBody" class="p-6 max-h-96 overflow-y-auto"></div>
         </div>
     </div>
 
 
-    <!-- Footer -->
     <footer class="bg-slate-800 text-slate-400 text-center py-6 mt-8">
         <p>&copy; 2025 Tiles Shop. All Rights Reserved.</p>
     </footer>
 
-    <script>
-        // Mobile menu toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if(mobileMenuButton) {
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
-        
-        // --- All Profile Page Logic ---
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = JSON.parse(localStorage.getItem('user'));
-            if (!user) {
-                window.location.href = '/login.html';
-                return;
-            }
-
-            // General Setup
-            setupHeader();
-            setupProfileInfo(user);
-            fetchUserOrders(user);
-
-            // Event Listeners
-            document.getElementById('signOutBtn').addEventListener('click', signOut);
-            
-            // Modal Listeners
-            const modal = document.getElementById('orderDetailsModal');
-            const closeModalBtn = document.getElementById('closeModalBtn');
-            if (closeModalBtn) {
-                closeModalBtn.addEventListener('click', closeOrderModal);
-            }
-            if(modal) {
-                modal.addEventListener('click', (e) => {
-                    if (e.target.id === 'orderDetailsModal') {
-                        closeOrderModal();
-                    }
-                });
-            }
-        });
-
-        function setupHeader() {
-            const user = JSON.parse(localStorage.getItem('user'));
-            const userProfileElement = document.getElementById('userProfile');
-            const mobileUserProfileElement = document.getElementById('mobileUserProfile');
-            
-            if (user) {
-                const welcomeHTML = `<a href="/profile.html" class="font-semibold text-amber-400 hover:text-amber-300 transition-colors">Welcome, ${user.name}</a>`;
-                if(userProfileElement) userProfileElement.innerHTML = welcomeHTML;
-                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = welcomeHTML;
-            } else {
-                const loginHTML = `<a href="/login.html" class="bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-4 rounded-full transition-colors">Login</a>`;
-                if(userProfileElement) userProfileElement.innerHTML = loginHTML;
-                if(mobileUserProfileElement) mobileUserProfileElement.innerHTML = loginHTML;
-            }
-            updateCartCount();
-        }
-
-        function updateCartCount() {
-            const cartCountElement = document.getElementById('cartCount');
-            if (!cartCountElement) return;
-            const cart = JSON.parse(localStorage.getItem('cart')) || [];
-            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-            if (totalItems > 0) {
-                cartCountElement.textContent = totalItems;
-                cartCountElement.style.display = 'flex';
-            } else {
-                cartCountElement.style.display = 'none';
-            }
-        }
-        
-        function setupProfileInfo(user) {
-            const profileDetailsEl = document.getElementById('profileDetails');
-            const avatarEl = document.getElementById('avatar');
-            if(profileDetailsEl) {
-                 profileDetailsEl.innerHTML = `
-                    <h2 class="text-xl font-bold text-slate-800">${user.name}</h2>
-                    <p class="text-slate-500 text-sm">${user.email}</p>
-                `;
-            }
-            if(avatarEl && user.name) {
-                avatarEl.textContent = user.name.charAt(0).toUpperCase();
-            }
-        }
-
-        async function fetchUserOrders(user) {
-            const container = document.getElementById('userOrdersContainer');
-            if (!user.id || !container) return;
-            
-            container.innerHTML = `<p class="text-slate-500">Loading your orders...</p>`;
-
-            try {
-                const response = await fetch(`http://localhost:3000/api/user/orders/${user.id}`);
-                const orders = await response.json();
-
-                if (orders.length === 0) {
-                    container.innerHTML = `<p class="text-center text-slate-500 py-8">You haven't placed any orders yet.</p>`;
-                    return;
-                }
-                
-                container.innerHTML = orders.map(order => {
-                    const statusClass = order.status === 'Paid' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700';
-                    return `
-                        <div class="border border-slate-200 rounded-lg p-4 flex justify-between items-center">
-                            <div>
-                                <h4 class="font-bold text-lg text-slate-700">Order #${order.id}</h4>
-                                <p class="text-sm text-slate-500">Date: ${order.order_date}</p>
-                                <p class="text-sm text-slate-500">Total: ₹${order.total_amount}</p>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-sm font-semibold px-3 py-1 rounded-full ${statusClass}">${order.status}</span>
-                                <div class="mt-2 space-x-2">
-                                    <button onclick="viewOrderDetails(${order.id})" class="text-sm bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold py-1 px-3 rounded-full transition">View Details</button>
-                                    ${order.status === 'Paid' ? `<button onclick="cancelOrder(${order.id})" class="text-sm bg-red-500 hover:bg-red-600 text-white font-semibold py-1 px-3 rounded-full transition">Cancel Order</button>` : ''}
-                                </div>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-            } catch (error) {
-                console.error('Error fetching orders:', error);
-                container.innerHTML = `<p class="text-center text-red-500 py-8">Could not load your orders. Please try again later.</p>`;
-            }
-        }
-
-        async function viewOrderDetails(orderId) {
-            const modal = document.getElementById('orderDetailsModal');
-            const modalContent = document.getElementById('modalContent');
-            const modalBody = document.getElementById('orderDetailsModalBody');
-            const modalTitle = document.getElementById('orderDetailsModalTitle');
-
-            modalTitle.textContent = `Details for Order #${orderId}`;
-            modalBody.innerHTML = `<p>Loading items...</p>`;
-            
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => { // For transition effect
-                modalContent.classList.remove('scale-95', 'opacity-0');
-                modalContent.classList.add('scale-100', 'opacity-100');
-            }, 50);
-
-            try {
-                const response = await fetch(`http://localhost:3000/api/orders/${orderId}`);
-                const items = await response.json();
-                
-                 modalBody.innerHTML = `<ul class="space-y-3">${items.map(item => `
-                    <li class="flex justify-between items-center border-b pb-2">
-                        <div>
-                            <p class="font-semibold text-slate-700">${item.name}</p>
-                            <p class="text-sm text-slate-500">Quantity: ${item.quantity}</p>
-                        </div>
-                        <span class="font-semibold">₹${(item.price * item.quantity).toFixed(2)}</span>
-                    </li>`).join('')}</ul>`;
-            } catch (error) {
-                 modalBody.innerHTML = `<p class="text-red-500">Could not load order details.</p>`;
-            }
-        }
-        
-        function closeOrderModal() {
-            const modal = document.getElementById('orderDetailsModal');
-            const modalContent = document.getElementById('modalContent');
-            modalContent.classList.add('scale-95', 'opacity-0');
-            setTimeout(() => {
-                 modal.classList.add('hidden');
-                 modal.classList.remove('flex');
-            }, 300); // Wait for transition to finish
-        }
-
-        async function cancelOrder(orderId) {
-            if (!confirm('Are you sure you want to cancel this order?')) return;
-            
-            try {
-                const response = await fetch(`http://localhost:3000/api/orders/${orderId}/cancel`, { method: 'PUT' });
-                const result = await response.json();
-                alert(result.message);
-
-                if(response.ok) {
-                    const user = JSON.parse(localStorage.getItem('user'));
-                    fetchUserOrders(user);
-                }
-            } catch (error) {
-                 alert('Failed to cancel order. Please try again.');
-            }
-        }
-
-        function signOut() {
-            localStorage.removeItem('user');
-            localStorage.removeItem('cart'); // Also clear cart on sign out
-            window.location.href = '/login.html';
-        }
-    </script>
+    <script src="/headerProfile.js"></script>
+    <script src="/profile.js"></script>
 </body>
 </html>
+

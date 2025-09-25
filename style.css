@@ -72,3 +72,37 @@ table img {
   padding: 3px;
 }
 
+body {
+  font-family: 'Poppins', sans-serif;
+}
+.animated-gradient {
+  background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
+  background-size: 400% 400%;
+  animation: gradient-animation 15s ease infinite;
+}
+@keyframes gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.nav-link-underline {
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 50%;
+  background-color: #f59e0b; /* Amber color */
+  transition: all 0.3s ease-in-out;
+}
+.nav-link-underline:hover::after {
+  width: 100%;
+  left: 0;
+}
+.nav-link-underline:hover {
+  color: #f59e0b;
+}

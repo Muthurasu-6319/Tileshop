@@ -28,6 +28,15 @@ async function placeOrder() {
     const paymentMethod = document.querySelector('input[name="payment"]:checked').id;
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0) + 50; // + shipping
 
+    let upiId = null;
+    if (paymentMethod === 'upi') {
+        upiId = document.getElementById('upiId').value;
+        if (!upiId) {
+            alert('Please enter your UPI ID.');
+            return;
+        }
+    }
+
     const orderDetails = {
         customerInfo: {
             name,
@@ -37,7 +46,8 @@ async function placeOrder() {
         },
         items: cart,
         paymentMethod,
-        total
+        total,
+        upiId // **NEW**: Add UPI ID to order details if provided
     };
 
     try {

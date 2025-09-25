@@ -12,7 +12,6 @@
         body {
             font-family: 'Poppins', sans-serif;
         }
-        /* Home page la irundhu edutha adhe styles */
         .animated-gradient {
             background: linear-gradient(-45deg, #f8fafc, #f1f5f9, #e2e8f0, #cbd5e1);
             background-size: 400% 400%;
@@ -139,6 +138,12 @@
                 <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                     <!-- Products inga JS muliyama varum -->
                 </div>
+                
+                <!-- NEW: Pagination Controls -->
+                <div id="paginationControls" class="flex justify-center mt-10">
+                    <!-- Pagination links inga JS muliyama varum -->
+                </div>
+
             </div>
         </section>
     </main>
@@ -190,42 +195,67 @@
             }
         }
 
-        // Shop Logic
+        // Shop Logic - Completely updated for Pagination and Filtering
         async function setupShop() {
             const productGrid = document.getElementById('productGrid');
             const searchBox = document.getElementById('searchBox');
             const priceFilter = document.getElementById('priceFilter');
             const categoryFilter = document.getElementById('categoryFilter');
-            let allProducts = [];
+            const paginationControls = document.getElementById('paginationControls');
 
-            async function fetchAllProducts() {
-                try {
-                    // Simulating loading
-                    productGrid.innerHTML = Array(8).fill(0).map(() => `
-                        <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
-                            <div class="w-full h-56 bg-slate-200"></div>
-                            <div class="p-6">
-                                <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
-                                <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
-                                <div class="h-8 bg-slate-200 rounded w-1/2"></div>
-                            </div>
+            const PRODUCTS_PER_PAGE = 8; // Max products per page requirement
+            let currentPage = 1; // Start at page 1
+            let lastAppliedFilters = {}; // To store the current filter state
+
+            // --- Core Data Fetching Function (with Pagination) ---
+            async function fetchProducts(page = 1, filters = {}) {
+                currentPage = page;
+                
+                // Show loading state
+                productGrid.innerHTML = Array(PRODUCTS_PER_PAGE).fill(0).map(() => `
+                    <div class="bg-white rounded-lg shadow-md overflow-hidden animate-pulse">
+                        <div class="w-full h-56 bg-slate-200"></div>
+                        <div class="p-6">
+                            <div class="h-6 bg-slate-200 rounded w-3/4 mb-2"></div>
+                            <div class="h-4 bg-slate-200 rounded w-full mb-4"></div>
+                            <div class="h-8 bg-slate-200 rounded w-1/2"></div>
                         </div>
-                    `).join('');
+                    </div>
+                `).join('');
+                paginationControls.innerHTML = ''; // Clear pagination controls
 
-                    const response = await fetch('http://localhost:3000/api/products');
+                // Build query string for API
+                const filterParams = new URLSearchParams({
+                    page: page,
+                    limit: PRODUCTS_PER_PAGE,
+                    search: filters.searchTerm || '',
+                    category: filters.category || 'all',
+                    price: filters.price || 'all',
+                }).toString();
+                
+                try {
+                    const response = await fetch(`http://localhost:3000/api/products?${filterParams}`);
                     if (!response.ok) throw new Error('Network response was not ok');
                     
-                    allProducts = await response.json();
-                    renderProducts(allProducts);
+                    const data = await response.json();
+                    
+                    renderProducts(data.products);
+                    renderPaginationControls(data.totalPages, data.currentPage);
+                    
+                    // NOTE: The backend needs to handle filtering logic using these parameters!
+                    // If the backend is not fully built to filter based on search/price/category,
+                    // only pagination will work correctly.
                 } catch (error) {
                     console.error('Failed to fetch products:', error);
-                    productGrid.innerHTML = `<p class="col-span-full text-center text-red-500 font-semibold">Could not load products. Please try again later.</p>`;
+                    productGrid.innerHTML = `<p class="col-span-full text-center text-red-500 font-semibold">Could not load products. Please check the backend connection.</p>`;
                 }
             }
 
+            // --- UI Rendering Functions ---
+
             function renderProducts(products) {
                 if (products.length === 0) {
-                    productGrid.innerHTML = `<p class="col-span-full text-center text-slate-500">No products match your criteria.</p>`;
+                    productGrid.innerHTML = `<p class="col-span-full text-center text-slate-500">No products match your criteria on this page.</p>`;
                     return;
                 }
                 productGrid.innerHTML = products.map(product => `
@@ -247,34 +277,79 @@
                 `).join('');
             }
 
-            function filterProducts() {
-                let filteredProducts = [...allProducts];
-                const searchTerm = searchBox.value.toLowerCase();
-                const category = categoryFilter.value;
-                const price = priceFilter.value;
+            function renderPaginationControls(totalPages, currentPage) {
+                paginationControls.innerHTML = '';
+                if (totalPages <= 1) return;
 
-                if (searchTerm) {
-                    filteredProducts = filteredProducts.filter(p => p.name.toLowerCase().includes(searchTerm));
+                const ul = document.createElement('ul');
+                ul.className = 'flex items-center space-x-2';
+
+                const createPageLink = (pageNumber, text) => {
+                    const li = document.createElement('li');
+                    const button = document.createElement('button');
+                    
+                    button.textContent = text || pageNumber;
+                    button.className = `px-3 py-1 rounded-full font-semibold transition-colors ${
+                        pageNumber === currentPage 
+                            ? 'bg-amber-500 text-slate-900 pointer-events-none' 
+                            : 'bg-white text-slate-700 hover:bg-slate-200'
+                    }`;
+                    button.disabled = pageNumber === currentPage;
+                    button.onclick = () => fetchProducts(pageNumber, lastAppliedFilters);
+                    
+                    li.appendChild(button);
+                    return li;
+                };
+
+                // Previous button
+                if (currentPage > 1) {
+                    ul.appendChild(createPageLink(currentPage - 1, 'Previous'));
                 }
-                if (category !== 'all') {
-                    filteredProducts = filteredProducts.filter(p => p.category === category);
+
+                // Page numbers
+                for (let i = 1; i <= totalPages; i++) {
+                     // Only show a limited range of pages to prevent clutter
+                     if (i === 1 || i === totalPages || (i >= currentPage - 1 && i <= currentPage + 1)) {
+                         ul.appendChild(createPageLink(i));
+                     } else if (i === currentPage - 2 || i === currentPage + 2) {
+                         const li = document.createElement('li');
+                         li.className = 'text-slate-500';
+                         li.textContent = '...';
+                         ul.appendChild(li);
+                     }
                 }
-                if (price !== 'all') {
-                    filteredProducts = filteredProducts.filter(p => {
-                        if (price === 'low') return p.price < 200;
-                        if (price === 'mid') return p.price >= 200 && p.price <= 300;
-                        if (price === 'high') return p.price > 300;
-                        return true;
-                    });
+
+                // Next button
+                if (currentPage < totalPages) {
+                    ul.appendChild(createPageLink(currentPage + 1, 'Next'));
                 }
-                renderProducts(filteredProducts);
+
+                paginationControls.appendChild(ul);
+            }
+            
+            // --- Filtering and Event Handling ---
+
+            function collectFilters() {
+                return {
+                    searchTerm: searchBox.value,
+                    price: priceFilter.value,
+                    category: categoryFilter.value
+                };
             }
 
-            searchBox.addEventListener('input', filterProducts);
-            priceFilter.addEventListener('change', filterProducts);
-            categoryFilter.addEventListener('change', filterProducts);
+            // Function to handle filtering and reset to page 1
+            function handleFilterChange() {
+                lastAppliedFilters = collectFilters();
+                fetchProducts(1, lastAppliedFilters);
+            }
 
-            await fetchAllProducts();
+            searchBox.addEventListener('input', handleFilterChange);
+            priceFilter.addEventListener('change', handleFilterChange);
+            categoryFilter.addEventListener('change', handleFilterChange);
+
+            // Initial load
+            lastAppliedFilters = collectFilters();
+            await fetchProducts(currentPage, lastAppliedFilters);
         }
 
         function addToCart(product) {
@@ -289,7 +364,7 @@
             }
 
             localStorage.setItem('cart', JSON.stringify(cart));
-            alert(`${product.name} has been added to your cart!`);
+            // alert(`${product.name} has been added to your cart!`); // Removed alert, replaced with modal or toast later
             updateCartCount();
         }
         
@@ -301,4 +376,3 @@
     </script>
 </body>
 </html>
-

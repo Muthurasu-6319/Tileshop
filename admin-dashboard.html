@@ -9,68 +9,112 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
     <style>
         :root {
-            --bs-dark-rgb: 43, 48, 53;
-            --bs-link-hover-color: #f8f9fa;
-            /* PUTHUSA WARNING COLOR THEME KAGA */
-            --theme-color: #ffc107; 
+            --primary-color: #4f46e5;
+            --secondary-color: #f3f4f6;
+            --sidebar-bg: #111827;
+            --sidebar-link: #9ca3af;
+            --sidebar-link-hover: #ffffff;
+            --sidebar-link-active: #4f46e5;
         }
-        body { 
-            font-size: .875rem; 
-            background-color: #f8f9fa;
+        body {
+            background-color: var(--secondary-color);
+            font-size: 0.9rem;
+            overflow: hidden; /* Prevent body from scrolling */
         }
-        .sidebar { 
-            position: fixed; 
-            top: 0; 
-            bottom: 0; 
-            left: 0; 
-            z-index: 100; 
-            padding: 48px 0 0; 
-            box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1); 
-            background-color: #343a40;
+        .sidebar {
+            background-color: var(--sidebar-bg);
+            box-shadow: 0.1rem 0 0.5rem rgba(0, 0, 0, 0.1);
+            height: 100vh; /* Full viewport height */
+            position: sticky;
+            top: 0;
         }
-        .sidebar-sticky { 
-            height: calc(100vh - 48px); 
-            overflow-y: auto; 
-        }
-        .nav-link {
-            color: #adb5bd;
+        .sidebar .nav-link {
+            color: var(--sidebar-link);
             font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-left: 3px solid transparent;
+            transition: all 0.2s ease-in-out;
         }
-        .nav-link .fa {
-            width: 20px;
-            text-align: center;
-            margin-right: 8px;
+        .sidebar .nav-link .fa-fw {
+            margin-right: 0.75rem;
         }
-        .nav-link:hover {
-            color: var(--bs-link-hover-color);
+        .sidebar .nav-link:hover {
+            color: var(--sidebar-link-hover);
+            background-color: rgba(255, 255, 255, 0.05);
         }
-        /* THEME COLOR AH ACTIVE LINK KU USE PANROM */
-        .nav-link.active { 
-            color: #212529; /* Dark text for better contrast on yellow */
-            background-color: var(--theme-color);
+        .sidebar .nav-link.active {
+            color: var(--sidebar-link-hover);
+            background-color: var(--sidebar-link-active);
+            border-left-color: #818cf8;
         }
+        /* Make main content area scrollable */
         .main-content {
-            padding-top: 24px;
+            height: calc(100vh - 56px); /* Adjust based on header height */
+            overflow-y: auto;
+            padding-top: 1.5rem;
         }
         .stat-card {
             border: none;
-            border-radius: 0.5rem;
-            transition: all 0.2s ease-in-out;
+            border-radius: 0.75rem;
+            color: white;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
         }
         .stat-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
         }
-        .table-img { width: 50px; height: 50px; object-fit: cover; border-radius: 5px; }
+        .stat-card .icon {
+            font-size: 2.5rem;
+            opacity: 0.5;
+        }
+        .card-header, .modal-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .table-responsive {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px -1px rgba(0,0,0,.1);
+        }
+        .product-img {
+            width: 45px;
+            height: 45px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .product-category-tab.active {
+            border-bottom-color: var(--primary-color) !important;
+            color: var(--primary-color) !important;
+            font-weight: 600;
+        }
+        /* Custom styles for status dropdowns */
+        .form-select.bg-success, .form-select.bg-danger {
+            color: white;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+        }
+        .form-select.bg-warning {
+            color: #212529;
+        }
     </style>
 </head>
 <body>
 
-<header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow">
-    <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6" href="#">Tiles Shop - Admin</a>
+<header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow" style="height: 56px; z-index: 1030;">
+    <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6" href="#">
+        <i class="fas fa-gem me-2"></i> Tiles Shop Admin
+    </a>
     <div class="navbar-nav">
         <div class="nav-item text-nowrap">
-            <a class="nav-link px-3" href="#" id="logoutBtn">Logout</a>
+            <a class="nav-link px-3" href="#" id="logoutBtn">Logout <i class="fas fa-sign-out-alt ms-1"></i></a>
         </div>
     </div>
 </header>
@@ -78,107 +122,124 @@
 <div class="container-fluid">
     <div class="row">
         <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block sidebar collapse">
-            <div class="position-sticky pt-3 sidebar-sticky">
+            <div class="position-sticky pt-3">
                 <ul class="nav flex-column">
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-target="dashboardContent"><i class="fa fa-dashboard"></i> Dashboard</a>
+                        <a class="nav-link active" href="#" data-target="dashboardContent"><i class="fa-fw fas fa-tachometer-alt"></i> Dashboard</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-target="productsContent"><i class="fa fa-box"></i> Products</a>
+                        <a class="nav-link" href="#" data-target="productsContent"><i class="fa-fw fas fa-box"></i> Products</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-target="ordersContent"><i class="fa fa-shopping-cart"></i> Orders</a>
+                        <a class="nav-link" href="#" data-target="ordersContent"><i class="fa-fw fas fa-shopping-cart"></i> Orders</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#" data-target="usersContent"><i class="fa fa-users"></i> Users</a>
+                        <a class="nav-link" href="#" data-target="usersContent"><i class="fa-fw fas fa-users"></i> Users</a>
                     </li>
                 </ul>
             </div>
         </nav>
 
         <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 main-content">
+            
+            <!-- Dashboard Section -->
             <div id="dashboardContent" class="content-section">
-                <h1 class="h2">Dashboard</h1>
-                <div class="row my-4">
-                    <!-- CARD COLORS AH LOGICAL AH MAATHIRUKEN -->
+                <h1 class="h2 mb-4">Dashboard Overview</h1>
+                <div class="row g-4">
                     <div class="col-md-4">
-                        <div class="card text-white bg-success shadow stat-card">
-                            <div class="card-body d-flex justify-content-between align-items-center">
+                        <div class="stat-card p-3" style="background: linear-gradient(45deg, #3b82f6, #60a5fa);">
+                            <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <h5 class="card-title">Total Users</h5>
-                                    <p class="card-text fs-2 fw-bold" id="totalUsers">0</p>
+                                    <h5 class="mb-0">Total Users</h5>
+                                    <p class="fs-1 fw-bold mb-0" id="totalUsers">0</p>
                                 </div>
-                                <i class="fa fa-users fa-3x"></i>
+                                <i class="fas fa-users icon"></i>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="card text-dark bg-info shadow stat-card">
-                            <div class="card-body d-flex justify-content-between align-items-center">
+                        <div class="stat-card p-3" style="background: linear-gradient(45deg, #8b5cf6, #a78bfa);">
+                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <h5 class="card-title">Total Products</h5>
-                                    <p class="card-text fs-2 fw-bold" id="totalProducts">0</p>
+                                    <h5 class="mb-0">Total Products</h5>
+                                    <p class="fs-1 fw-bold mb-0" id="totalProducts">0</p>
                                 </div>
-                                <i class="fa fa-box fa-3x"></i>
+                                <i class="fas fa-box icon"></i>
                             </div>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="card text-dark bg-warning shadow stat-card">
-                            <div class="card-body d-flex justify-content-between align-items-center">
+                        <div class="stat-card p-3" style="background: linear-gradient(45deg, #10b981, #34d399);">
+                            <div class="d-flex justify-content-between align-items-center">
                                 <div>
-                                    <h5 class="card-title">Total Orders</h5>
-                                    <p class="card-text fs-2 fw-bold" id="totalOrders">0</p>
+                                    <h5 class="mb-0">Total Orders</h5>
+                                    <p class="fs-1 fw-bold mb-0" id="totalOrders">0</p>
                                 </div>
-                                <i class="fa fa-shopping-cart fa-3x"></i>
+                                <i class="fas fa-shopping-cart icon"></i>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="card shadow-sm">
-                    <div class="card-body">
-                        <canvas id="overviewChart"></canvas>
+                <div class="row g-4 mt-3">
+                    <div class="col-md-7">
+                        <div class="card shadow-sm h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Order Status</h5>
+                                <canvas id="ordersChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card shadow-sm h-100">
+                             <div class="card-body">
+                                <h5 class="card-title">Products by Category</h5>
+                                <canvas id="productsChart"></canvas>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- Products Section -->
             <div id="productsContent" class="content-section" style="display: none;">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
                     <h1 class="h2">Products Management</h1>
-                    <button class="btn btn-primary" id="addProductBtn"><i class="fa fa-plus"></i> Add New Product</button>
+                    <button class="btn btn-primary" id="addProductBtn"><i class="fas fa-plus me-2"></i> Add New Product</button>
                 </div>
-                <div class="table-responsive bg-white p-3 rounded shadow-sm">
-                    <table class="table table-striped table-hover">
-                        <thead>
-                            <tr><th>ID</th><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr>
-                        </thead>
-                        <tbody id="productsTableBody"></tbody>
-                    </table>
+                <div class="card">
+                    <div class="card-header bg-white border-0">
+                        <ul class="nav nav-tabs card-header-tabs" id="categoryTabs">
+                            <!-- Category tabs will be dynamically inserted here -->
+                        </ul>
+                    </div>
+                    <div class="card-body">
+                        <div class="tab-content" id="categoryTabContent">
+                             <!-- Products tables will be dynamically inserted here -->
+                        </div>
+                    </div>
                 </div>
             </div>
-
+            
+            <!-- Orders Section -->
             <div id="ordersContent" class="content-section" style="display: none;">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Orders Management</h1>
-                </div>
-                <div class="table-responsive bg-white p-3 rounded shadow-sm">
-                    <table class="table table-striped table-hover">
-                        <thead>
-                            <tr><th>Order ID</th><th>Customer Name</th><th>Total Amount</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                <h1 class="h2 pb-2 mb-3 border-bottom">Orders Management</h1>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr><th>Order ID</th><th>Customer</th><th>Total</th><th>Payment</th><th>Shipping</th><th>Date</th><th>Actions</th></tr>
                         </thead>
                         <tbody id="ordersTableBody"></tbody>
                     </table>
                 </div>
             </div>
-
+            
+            <!-- Users Section -->
             <div id="usersContent" class="content-section" style="display: none;">
-                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                    <h1 class="h2">Users Management</h1>
-                </div>
-                <div class="table-responsive bg-white p-3 rounded shadow-sm">
-                    <table class="table table-striped table-hover">
-                        <thead>
-                            <tr><th>User ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
+                <h1 class="h2 pb-2 mb-3 border-bottom">Users Management</h1>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr><th>User ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
                         </thead>
                         <tbody id="usersTableBody"></tbody>
                     </table>
@@ -202,8 +263,15 @@
                     <div class="mb-3"><label class="form-label">Product Name</label><input type="text" class="form-control" id="productName" required></div>
                     <div class="mb-3"><label class="form-label">Description</label><textarea class="form-control" id="productDescription" rows="3"></textarea></div>
                     <div class="row">
-                        <div class="col-md-6 mb-3"><label class="form-label">Price (₹)</label><input type="number" class="form-control" id="productPrice" required></div>
-                        <div class="col-md-6 mb-3"><label class="form-label">Category</label><select id="productCategory" class="form-select" required><option value="ceramic">Ceramic</option><option value="porcelain">Porcelain</option><option value="marble">Marble</option><option value="wood">Wood</option></select></div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Price (₹)</label>
+                            <input type="number" class="form-control" id="productPrice" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Category</label>
+                            <input class="form-control" list="categoryOptions" id="productCategory" placeholder="Type or select a category" required>
+                            <datalist id="categoryOptions"></datalist>
+                        </div>
                     </div>
                     <div class="mb-3"><label class="form-label">Image URL</label><input type="text" class="form-control" id="productImageUrl" required></div>
                 </form>
